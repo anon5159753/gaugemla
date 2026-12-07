@@ -1,7 +1,7 @@
 # results: the 50M training runs and GaugeMLA's task evaluation
 
 **Only `kl_standin_50m/` is GaugeMLA, our method.** The `mla_w{64,16}_ours_unrope_cost` runs in `<model>_gc/` are
-its ablation $A_p^{\mathrm{mean}}$, GaugeMLA without the KL stand-in (the earlier version of the method).
+its ablation $A_p^{\mathrm{mean}}$, GaugeMLA un-roping by the averaged rotation instead of $A^{\mathrm{KL}}_{ip}$ (the earlier version of the method).
 
 | folder | what it is |
 |---|---|
@@ -11,7 +11,7 @@ its ablation $A_p^{\mathrm{mean}}$, GaugeMLA without the KL stand-in (the earlie
 
 Every run distils for 50M tokens toward the model's teacher, with the gradient clipped at 1.0, on the same evaluation
 documents and training stream. GaugeMLA and $A_p^{\mathrm{mean}}$ start from the same $F_i$ and $\Sigma$ (Fisher label
-seed 20261014) and differ only in how each un-roped rotary plane is read out: GaugeMLA by the KL stand-in
+seed 20261014) and differ only in how each un-roped rotary plane is read out: GaugeMLA by $A^{\mathrm{KL}}_{ip}$ under the KL objective
 $A^{\mathrm{KL}}_{ip} = (F^{aa}_{ip})^{-1} F^{ab}_{ip}$, $A_p^{\mathrm{mean}}$ by the plane's average rotation over
 the causal offsets.
 

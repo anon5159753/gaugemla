@@ -49,7 +49,7 @@ $\mathrm{GL}$. With rotary positional embeddings the key gauge must commute with
 $\Omega_i R_\delta = R_\delta \Omega_i$; decoupling the rotary key, as MLA does, leaves the rest of the key's gauge free.
 
 [`experiments/regauge_test/`](experiments/regauge_test/) applies two such gauges to Pythia-410m before converting it
-(Figure 1); its README defines the gauges and gives the paper's Tables 4 and 5.
+(Figure 1); its README defines the gauges and gives the paper's Tables 8 and 9.
 
 ![Figure 2: A single attention layer for MHA, GQA, and Gauged GQA](docs/figure2.png)
 
@@ -121,7 +121,7 @@ test saves its models under `runs/<stamp>-test<N>/models/`, which can be deleted
 | `colab/pythia410m_init.ipynb` | CPU, High-RAM | every method's t = 0 checkpoints for the two training notebooks: run it first |
 | `colab/pythia410m_train_50M.ipynb` | A100 | 50M-token training of GaugeMLA, TransMLA, MHA2MLA, CARE and the ablation $A_p^{\mathrm{mean}}$ |
 | `colab/pythia410m_train_5M.ipynb` | A100 | 5M-token training of GaugeMLA and the other constructions, the MHA control included |
-| `colab/pythia410m_regauge.ipynb` | CPU, High-RAM, then A100 | the regauge test, the paper's Figure 1 and Tables 4 and 5: see [`experiments/regauge_test/README.md`](experiments/regauge_test/README.md) |
+| `colab/pythia410m_regauge.ipynb` | CPU, High-RAM, then A100 | the regauge test, the paper's Figure 1 and Tables 8 and 9: see [`experiments/regauge_test/README.md`](experiments/regauge_test/README.md) |
 
 ## Data and code
 

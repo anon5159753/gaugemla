@@ -12,7 +12,7 @@ module check expects every file it pins to be present and unchanged, so keep `sr
   gives; `dt_mla_kl_standin` gives each un-roped plane its read-out $A^{\mathrm{KL}}_{ip}$ (`measure`, `standin`,
   `install`); `dt_mla_unrope_arms` (`build`) and `dt_mla_w64_ours_unrope_cost_kl` make it the arm.
 - Fits: in `experiments/kl_standin_50m/p410m_klgc/p410m_klgc_init.py`, `fit_fisher` fits F<sub>i</sub> with the 1%
-  token exclusion and `fit_sigma` fits Σ; the KL stand-in is measured on the Fisher's own pass, and
+  token exclusion and `fit_sigma` fits Σ; the statistics of $A^{\mathrm{KL}}_{ip}$ are measured on the Fisher's own pass, and
   `compute_mla_width` gives the width table.
 - Training: `p410m_klgc_run.py` beside it (`train_branch`, `kd_loss`, the gradient clipped at 1.0; `load_ckpt` loads
   a saved model). Every other arm trains the same way.
@@ -23,8 +23,8 @@ module check expects every file it pins to be present and unchanged, so keep `sr
 
 | module | role |
 |---|---|
-| `dt_mla_w64_ours_unrope_cost_kl` | GaugeMLA's arm at w = 64: a thin wrapper that names its settings and applies the KL stand-in. |
-| `dt_mla_kl_standin` | The KL stand-in: `measure` gathers its statistics on the Fisher fit's pass, `standin` gives each un-roped plane's read-out (F^aa)^-1 F^ab and the metric F^aa, and `install` hands them to the builder. |
+| `dt_mla_w64_ours_unrope_cost_kl` | GaugeMLA's arm at w = 64: a thin wrapper that names its settings and applies $A^{\mathrm{KL}}_{ip}$. |
+| `dt_mla_kl_standin` | The un-roping map $A^{\mathrm{KL}}_{ip}$ under the KL objective: `measure` gathers its statistics on the Fisher fit's pass, `standin` gives each un-roped plane's read-out (F^aa)^-1 F^ab and the metric F^aa, and `install` hands them to the builder. |
 | `dt_mla_unrope_arms` | Builds every un-roped GaugeMLA arm from one recipe. |
 | `dt_mla_unrope` | GaugeMLA with the rotary rows that do not fit in the rotary width un-roped rather than dropped. |
 | `dt_mla_unrope_width` | The rotary width rule when those rows are un-roped. |
@@ -72,6 +72,6 @@ other constructions, the task battery, scoring and logging.
 | `dt_mla_care_gqa` | CARE's solve on a grouped-query model's own key and value rows, called by `dt_mla_gqa_native`. |
 | `dt_mla_w16_transmla`, `dt_mla_w16_mha2mla`, `dt_mla_w16_care` | The earlier w = 16 builds of the three baselines, replaced by the native arms and run by no script here. |
 | `dt_mla_fit_llama` | Σ, the Fisher and MHA2MLA's statistics on LLaMA-family models. |
-| `gam_record` | Records the gauges of the "Mean pool + optimal gauge" construction. |
+| `gam_record` | Records the gauges of the "GQA + optimal gauges" construction. |
 | `dt_mla_ours_unrope_cost` | $A_p^{\mathrm{mean}}$ at the KL width: in the 5M kit's registry, but neither built by the notebooks nor reported in the paper. |
 | `dt_mla_w64_ours_unrope_cost_fi`, `dt_mla_w64_ours_unrope_cost_si`, `dt_mla_w64_ours_unrope_cost_ii`, `dt_mla_w16_ours_unrope_cost_fi`, `dt_mla_w16_ours_unrope_cost_si`, `dt_mla_w16_ours_unrope_cost_ii`, `dt_mla_ours_unrope_energy`, `dt_mla_w64_ours_unrope_energy`, `dt_mla_w16_ours_unrope_energy`, `dt_mla_w64_ours_unrope_tmcopy`, `dt_mla_w64_ours_unrope_tmcopy_fi`, `dt_mla_w64_ours_unrope_tmdamped`, `dt_mla_ours_eig`, `dt_mla_w64_ours` | Registered variants of the earlier GaugeMLA that none of this repository's experiments runs. |
