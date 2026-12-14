@@ -103,6 +103,11 @@ GaugeMLA has the lowest KL of the MLA conversions in 20 of the 21 model–budget
 Every method's KL at t = 0 and after 50M tokens, on all seven models and three budgets, is in
 [`results/README.md`](results/README.md#kl-at-conversion-and-after-50m-tokens).
 
+The paper also converts three larger models, Pythia-6.9B, Llama-2-7B and Llama-3.1-8B, without uptraining. At
+conversion, GaugeMLA has the lowest KL to the original model on all three models at all three KV cache budgets. Each
+model's script is in [`experiments/large_model_conversion/`](experiments/README.md#larger-models-at-conversion) and
+its scores are in [`results/large_model_conversion/`](results/README.md#larger-models-at-conversion).
+
 ## Requirements
 
 - A Google Colab Pro+ account, and a Hugging Face token added as the Colab secret `HF_TOKEN` with notebook access.
@@ -125,8 +130,8 @@ test saves its models under `runs/<stamp>-test<N>/models/`, which can be deleted
 
 ## Data and code
 
-The logged 50M training runs of every method on all seven models, and GaugeMLA's evaluation on the full task splits,
-are in [`results/`](results/README.md) as JSON. The code is in [`src/`](src/README.md), the method library, and
+The logged 50M training runs of every method on all seven models, GaugeMLA's evaluation on the full task splits, and
+every method's scores at conversion on the three larger models are in [`results/`](results/README.md) as JSON. The code is in [`src/`](src/README.md), the method library, and
 [`experiments/`](experiments/README.md), each experiment's scripts.
 
 For anonymity, the code's original comments and docstrings have been removed, and names and absolute paths have been

@@ -1,4 +1,4 @@
-# results: the 50M training runs and GaugeMLA's task evaluation
+# results: the 50M training runs, GaugeMLA's task evaluation and the larger models at conversion
 
 **Only `kl_standin_50m/` is GaugeMLA, our method.** The `mla_w{64,16}_ours_unrope_cost` runs in `<model>_gc/` are
 its ablation $A_p^{\mathrm{mean}}$, GaugeMLA un-roping by the averaged rotation instead of $A^{\mathrm{KL}}_{ip}$ (the earlier version of the method).
@@ -8,6 +8,7 @@ its ablation $A_p^{\mathrm{mean}}$, GaugeMLA un-roping by the averaged rotation 
 | `kl_standin_50m/<model>/` | GaugeMLA (arm `mla_w64_ours_unrope_cost_kl`, or `mla_w16_ours_unrope_cost_kl` on the grouped-query models), trained for 50M tokens at 25, 12.5 and 6.25% of the KV cache |
 | `kl_standin_eval/<model>/` | GaugeMLA's t = 0 initialisations and saved 50M models, and the original model, on the full splits of the ten tasks |
 | `<model>_gc/` | TransMLA, MHA2MLA and CARE (arms `mla_w16_*_native_*` on the grouped-query models, each following its authors' released code), and the ablation $A_p^{\mathrm{mean}}$ (arm `mla_w{64,16}_ours_unrope_cost`) |
+| `large_model_conversion/<model>/` | GaugeMLA, TransMLA, MHA2MLA and CARE on three larger models, scored at conversion only, with no training: see [Larger models at conversion](#larger-models-at-conversion) |
 
 Every run distils for 50M tokens toward the model's teacher, with the gradient clipped at 1.0, on the same evaluation
 documents and training stream. GaugeMLA and $A_p^{\mathrm{mean}}$ start from the same $F_i$ and $\Sigma$ (Fisher label
@@ -52,6 +53,25 @@ WinoGrande, BoolQ, SIQA and MMLU) and three synthetic probes the paper does not 
 - `kv_synth_N50`: fifty lines of the form "The code for ⟨word⟩ is ⟨number⟩.", then one of the words again; the model
   must recall its number.
 - `arith_1d`: eight worked examples of one-digit addition, then a new pair of digits to add.
+
+## Larger models at conversion
+
+`large_model_conversion/<model>/rows/` holds every method's scores at conversion on three larger models. Nothing is
+trained, so there is no teacher.
+
+| `<model>` | model |
+|---|---|
+| `p6p9b` | EleutherAI/pythia-6.9b |
+| `l2_7b` | meta-llama/Llama-2-7b-hf |
+| `l3_8b` | meta-llama/Llama-3.1-8B |
+
+- `original.json` is the original model. `<method>_B<B>.json` is one method (GaugeMLA, TransMLA, MHA2MLA or CARE) at
+  one KV cache budget, where B is the width cached per token per layer and the row's `label` is the budget (25%,
+  12.5% or 6.25%).
+- Each row has the KL to the original model on the 64 evaluation passages (`kl_orig_mean`, its standard error and the
+  per-document values), the cross-entropy, and `tasks`, the ten tasks on their full splits with LAMBADA's perplexity.
+- GaugeMLA is built from one draw of $F_i$ (Fisher label seed 20261014). Every method of a model reads the same fits
+  of $F_i$ and $\Sigma$ (`fisher_sha256`, `sigma_sha256`).
 
 ## KL at conversion and after 50M tokens
 

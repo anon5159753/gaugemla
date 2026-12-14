@@ -2,7 +2,7 @@
 
 Training needs nothing from `src/`: each run script carries its own MLA architecture and loss and reads the t = 0
 checkpoints from Drive. GaugeMLA's initialisation (Pythia-410m, w = 64, as in the Colab notebooks)
-imports the 36 modules below, plus `requirements.txt`, which it installs; the other 35 build the other arms. Its
+imports the 36 modules below, plus `requirements.txt`, which it installs; the other 37 build the other arms. Its
 module check expects every file it pins to be present and unchanged, so keep `src/` whole.
 
 ## GaugeMLA in the code
@@ -60,7 +60,7 @@ module check expects every file it pins to be present and unchanged, so keep `sr
 `dt_calib`, `dt_data`, `dt_eval_tasks`, `dt_score`, `dt_logs`, `dt_smoltalk`: imported by the modules above, for the
 other constructions, the task battery, scoring and logging.
 
-## The other 35 modules
+## The other 37 modules
 
 | modules | what they build |
 |---|---|
@@ -70,6 +70,7 @@ other constructions, the task battery, scoring and logging.
 | `dt_mla_w64_transmla`, `dt_mla_w64_mha2mla`, `dt_mla_w64_care`, `dt_mla_mha2mla`, `dt_mla_care` | The baselines on the multi-head models: TransMLA, MHA2MLA and CARE at w = 64. |
 | `dt_mla_gqa_native`, `dt_mla_w16_transmla_native`, `dt_mla_w16_care_native`, `dt_mla_w16_mha2mla_native` | The baselines on the grouped-query models (w = 16), each following its authors' released code: `dt_mla_gqa_native` builds all three on the stored key and value heads; the other three are their arms. |
 | `dt_mla_care_gqa` | CARE's solve on a grouped-query model's own key and value rows, called by `dt_mla_gqa_native`. |
+| `dt_mla_care_par`, `dt_mla_kl_standin_dead` | Used only by `experiments/large_model_conversion/`: `dt_mla_care_par` runs CARE's per-layer SVD in worker processes, and `dt_mla_kl_standin_dead` builds a head whose $F_i$ is exactly zero as an average head of its layer. |
 | `dt_mla_w16_transmla`, `dt_mla_w16_mha2mla`, `dt_mla_w16_care` | The earlier w = 16 builds of the three baselines, replaced by the native arms and run by no script here. |
 | `dt_mla_fit_llama` | Σ, the Fisher and MHA2MLA's statistics on LLaMA-family models. |
 | `gam_record` | Records the gauges of the "GQA + optimal gauges" construction. |

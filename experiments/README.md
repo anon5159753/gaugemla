@@ -13,6 +13,7 @@ it only measures the checkpoints).
 | `kl_standin_ablation/` (14 kits), `true_fisher_x1_seeds/` (7 kits) | t = 0 only: GaugeMLA at four more draws of F_i (`_kls`), Σ = I at all five (`_klsi`), $A_p^{\mathrm{mean}}$ at four more (`_seeds`) | code only |
 | `grad_clip/full_eval/`, `kl_standin_ablation/kl_abl_eval/` | the other full-split evaluations, as the batch scripts they ran as | code only |
 | `regauge_test/` (Pythia-410m) | t = 0 only: the regauge test, described in its own [README](regauge_test/README.md) | code only |
+| `large_model_conversion/` (3 models) | t = 0 only: GaugeMLA, TransMLA, MHA2MLA and CARE on Pythia-6.9B, Llama-2-7B and Llama-3.1-8B, one script per model: see [Larger models at conversion](#larger-models-at-conversion) | `large_model_conversion/<model>/rows/` |
 
 ## Running a kit
 
@@ -25,6 +26,19 @@ A training kit writes under `MyDrive/gaugemla/<experiment>/<tag>/`: `init/` (the
 (`fisher/`, `sigma/`, ...) and `runs/<stamp>/` (the rows, and `models/`). In the Colab notebooks every kit copies
 GaugeMLA's fits of F_i and Σ, so every method is built on the same fits, as in the paper. Finished checkpoints and
 branches are skipped, so a rerun continues where the last one stopped.
+
+## Larger models at conversion
+
+`large_model_conversion/<tag>/large_t0_<tag>.py` is one script per model: `p6p9b` (Pythia-6.9B), `l2_7b`
+(Llama-2-7B) and `l3_8b` (Llama-3.1-8B). It fits $F_i$ and Σ, builds each method's converted model at 25, 12.5 and
+6.25% of the KV cache, and scores it once: the KL to the original model on the evaluation passages and the ten tasks
+on their full splits. Each score is written as one row file and the converted model is dropped. Nothing is trained or
+saved, and there is no teacher.
+
+The script does not run from the Colab notebooks. Set `LARGE_T0_MODE=local`, `LARGE_T0_REPO` (a clone of this
+repository), `LARGE_T0_OUT` (an output folder) and `LARGE_T0_DEVICE=cuda` in the environment, then run it with Python.
+Its GPU must hold the original model and one converted model together in fp32 (the paper's runs used a 96 GB GPU),
+and the two Llama models are gated on the Hugging Face Hub.
 
 ## Names
 
